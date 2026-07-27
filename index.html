@@ -1,0 +1,183 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Air-Kitchen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{--bg:#07111f;--panel:#0d1728;--panel2:#101c31;--text:#e9f1ff;--muted:#9fb0cc;--line:rgba(255,255,255,.08);--accent:#6ee7ff;--accent2:#8b5cf6;--ok:#34d399;--warn:#f59e0b}
+
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at top,#0f1e36 0,#07111f 45%,#050a12 100%);color:var(--text)} a{text-decoration:none;color:inherit} .wrap{max-width:1200px;margin:0 auto;padding:20px}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,17,31,.55);z-index:10}
+
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(110,231,255,.25)}
+
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;border:1px solid transparent;transition:.2s transform,.2s opacity;background:linear-gradient(135deg,var(--accent),#9ae6ff);color:#06101d}.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn:hover{transform:translateY(-1px)}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:48px 0 24px}.badge{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);font-size:14px}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:18px 0 16px;letter-spacing:-.04em}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:58ch}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.stat{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}.stat strong{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+
+.mock{padding:18px}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{padding:16px;border-radius:18px;background:rgba(7,17,31,.55);border:1px solid var(--line)}.mini h4{margin:0 0 6px}.mini p,.mini li{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(110,231,255,.08);border:1px solid rgba(110,231,255,.16);color:#c7f7ff}
+
+section{padding:28px 0}.section-title{font-size:28px;margin:0 0 10px;letter-spacing:-.03em}.section-sub{color:var(--muted);max-width:70ch;line-height:1.7}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.feature{padding:22px}.feature h3{margin:0 0 10px;font-size:18px}.feature p{margin:0;color:var(--muted);line-height:1.7}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}.step{padding:20px}.num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.16);color:#d8c7ff;font-weight:800;margin-bottom:14px}.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.price{padding:22px}.price strong{font-size:34px}.price ul{padding-left:18px;color:var(--muted);line-height:1.8}.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.form{padding:22px}.field{display:grid;gap:8px;margin-bottom:14px}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea{width:100%;background:#07111f;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px 15px;font:inherit;outline:none}.field textarea{min-height:120px;resize:vertical}.footer{padding:18px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width: 900px){.hero,.grid3,.steps,.pricing,.contact{grid-template-columns:1fr}.stats,.mini-grid{grid-template-columns:1fr 1fr}.nav{position:static}.hero{padding-top:18px}}
+
+@media (max-width: 640px){.stats,.mini-grid{grid-template-columns:1fr}.navlinks{display:none}.hero h1{font-size:42px}.section-title{font-size:24px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header class="nav">
+
+    <div class="brand"><div class="logo"></div><div>Air-Kitchen</div></div>
+
+    <nav class="navlinks"><a href="#platform">Platform</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+
+    <a class="btn" href="#contact">List a Kitchen</a>
+
+  </header>
+
+
+  <main class="hero">
+
+    <div>
+
+      <div class="badge">Hyperlocal Dark Kitchen + Equipment Broker</div>
+
+      <h1>Turn idle commercial kitchens into on-demand growth engines.</h1>
+
+      <p>Air-Kitchen connects home chefs, culinary graduates, restaurants, hotels, and marriage halls so unused kitchen capacity can be rented by the hour, by the day, or by the revenue share.</p>
+
+      <div class="cta"><a class="btn" href="#contact">Start Listing</a><a class="btn secondary" href="#platform">See Platform</a></div>
+
+      <div class="stats">
+
+        <div class="stat"><strong>Zip-code match</strong><span>Find the right kitchen in the exact delivery zone.</span></div>
+
+        <div class="stat"><strong>Spatial AI</strong><span>Map demand and supply to reduce launch risk.</span></div>
+
+        <div class="stat"><strong>Revenue share</strong><span>Brokerage or percentage on processed food sales.</span></div>
+
+      </div>
+
+    </div>
+
+    <div class="card mock">
+
+      <div class="mini-grid">
+
+        <div class="mini"><h4>Demand Heatmap</h4><p>Trending cuisine: momos, biryani, salads, bakery.</p><div class="pillrow"><span class="pill">High demand</span><span class="pill">Low supply</span></div></div>
+
+        <div class="mini"><h4>Idle Assets</h4><p>Restaurant, hotel, and banquet kitchens available after 3 PM.</p><div class="pillrow"><span class="pill">Verified</span><span class="pill">Equipment included</span></div></div>
+
+        <div class="mini"><h4>Broker Workflow</h4><p>Lead routing, booking, insurance, compliance, and payments.</p></div>
+
+        <div class="mini"><h4>Growth Loop</h4><p>Launch fast, test menus, and expand where order density is strongest.</p></div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <section id="platform">
+
+    <h2 class="section-title">The platform</h2>
+
+    <p class="section-sub">A two-sided marketplace for kitchen owners and food brands, built to match location, cuisine, and operating hours. The product emphasizes fast onboarding, trust, and data-driven placement.</p>
+
+    <div class="grid3">
+
+      <div class="card feature"><h3>For kitchen owners</h3><p>Monetize idle space, reduce fixed-cost burden, and earn from equipment that would otherwise sit unused.</p></div>
+
+      <div class="card feature"><h3>For food founders</h3><p>Start without buying a full commercial setup, then scale into the neighborhoods where demand is strongest.</p></div>
+
+      <div class="card feature"><h3>For operators</h3><p>Track utilization, bookings, revenue share, sanitation, and access controls from one dashboard.</p></div>
+
+    </div>
+
+  </section>
+
+
+  <section id="how">
+
+    <h2 class="section-title">How it works</h2>
+
+    <p class="section-sub">The workflow stays simple for both sides while the platform handles matching, verification, and monetization logic.</p>
+
+    <div class="steps">
+
+      <div class="card step"><div class="num">1</div><h3>Map demand</h3><p>Analyze delivery trends and cuisine gaps in a neighborhood.</p></div>
+
+      <div class="card step"><div class="num">2</div><h3>Match supply</h3><p>Find idle kitchens with the right equipment and timing.</p></div>
+
+      <div class="card step"><div class="num">3</div><h3>Book and launch</h3><p>Reserve the facility, upload menu, and start operations.</p></div>
+
+      <div class="card step"><div class="num">4</div><h3>Earn and scale</h3><p>Collect brokerage fees or revenue share as orders grow.</p></div>
+
+    </div>
+
+  </section>
+
+
+  <section id="pricing">
+
+    <h2 class="section-title">Monetization</h2>
+
+    <p class="section-sub">Choose a monthly brokerage model for predictable cash flow, or a revenue-share model that scales with the seller’s food sales.</p>
+
+    <div class="pricing">
+
+      <div class="card price"><h3>Brokerage fee</h3><strong>Monthly</strong><ul><li>Best for stable kitchen utilization.</li><li>Good for owners with multiple assets.</li><li>Works well for recurring bookings.</li></ul></div>
+
+      <div class="card price"><h3>Revenue share</h3><strong>Percent</strong><ul><li>Aligned with brand growth.</li><li>Lower upfront friction for chefs.</li><li>Useful for test launches and scaling.</li></ul></div>
+
+    </div>
+
+  </section>
+
+
+  <section id="contact">
+
+    <h2 class="section-title">Join the marketplace</h2>
+
+    <p class="section-sub">Use this section for leads, partner onboarding, or investor interest.</p>
+
+    <div class="contact">
+
+      <div class="card form"><h3>Get started</h3><div class="field"><label>Name</label><input placeholder="Your name"></div><div class="field"><label>Email</label><input placeholder="you@example.com"></div><div class="field"><label>Message</label><textarea placeholder="Kitchen location, equipment, or food brand idea"></textarea></div><a class="btn" href="#">Submit</a></div>
+
+      <div class="card form"><h3>Why Air-Kitchen wins</h3><div class="mini" style="margin-top:12px"><p>Hyperlocal matching, underused asset monetization, and AI-assisted placement create a strong marketplace moat.</p></div><div class="mini" style="margin-top:12px"><p>Designed for responsive use on mobile, tablet, and desktop.</p></div></div>
+
+    </div>
+
+  </section>
+
+
+  <div class="footer">© 2026 Air-Kitchen. Built for hyperlocal kitchen infrastructure brokerage.</div>
+
+</div>
+
+</body>
+
+</html>
